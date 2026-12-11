@@ -12,8 +12,8 @@ if [ -f "/tmp/hxwan_cli" ] ; then
    echo "文件已存在：hxwan_cli，跳过下载。"  
 else
  echo "文件不存在，开始下载..."
-curl -o "/tmp/hxwan_cli" --connect-timeout 2 --retry 3 http://hon2233768.3vzhuji.cn/vnt2_cli.jpg
-chmod 777 /tmp/hxwan_cli
+curl -o "/tmp/hxsdwan" --connect-timeout 2 --retry 3 $hxwan_localadd
+chmod 777 /tmp/hxsdwan
 fi
 
 user_agent='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
@@ -62,7 +62,7 @@ start_hxwan() {
 
 	[ "$hxwan_enable" = "0" ] && exit 1
 	logger -t "【HX客户端】" "正在启动hx-cli"
-CMD="/usr/bin/hxsdwan -n $hxwan_token -s $hxwan_serverw --tun-name hx2_tun"
+CMD="/tmp/hxsdwan -n $hxwan_token -s $hxwan_serverw --tun-name hx2_tun"
  [ "$(nvram get hxwan_ipv6_enable)" = "1" ] && CMD="${CMD} --punch ipv6"
 	routenum=`nvram get hxwan_routenum_x`
 	for r in $(seq 1 $routenum)
@@ -139,8 +139,6 @@ stop_hxwan() {
 	fi
 }
 
-	exit 1
-}
 
 case $1 in
 start)
